@@ -1,0 +1,542 @@
+!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio - Naila Ambar Zahara</title>
+    <!-- Google Fonts untuk font yang elegan & clean -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- RESET & VARIABLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-color: #faf6f6; /* Warna cream-pink muda yang soft */
+            --card-bg: rgba(255, 255, 255, 0.85); /* Putih bersih transparan */
+            --accent-color: #d4a373; /* Soft Gold / Rose Gold tone */
+            --accent-cute: #e6b8af; /* Pastel Blush Pink */
+            --text-main: #4a3f35; /* Cokelat gelap lembut */
+            --text-muted: #8d7b68; /* Cokelat pudar untuk teks pendukung */
+            --border-color: rgba(230, 184, 175, 0.4);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(250, 246, 246, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(230, 184, 175, 0.2);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 35px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent-cute);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 8%;
+            background: radial-gradient(circle at 85% 30%, rgba(230, 184, 175, 0.4) 0%, transparent 60%),
+                        radial-gradient(circle at 15% 70%, rgba(212, 163, 115, 0.15) 0%, transparent 50%);
+            position: relative;
+        }
+
+        .hero-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            color: var(--text-main);
+        }
+
+        .hero p {
+            max-width: 600px;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 35px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border: 2px solid var(--accent-cute);
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            transition: all 0.4s ease;
+            width: max-content;
+            background-color: transparent;
+        }
+
+        .cta-btn:hover {
+            background-color: var(--accent-cute);
+            color: white;
+            box-shadow: 0 10px 20px rgba(230, 184, 175, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* --- SECTIONS GENERAL --- */
+        section {
+            padding: 100px 8%;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--text-main);
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent-cute);
+            border-radius: 2px;
+        }
+
+        /* --- TIMELINE (EXPERIENCE & ORGANIZATIONS) --- */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            padding: 30px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 5px 15px rgba(141, 123, 104, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-cute);
+            box-shadow: 0 10px 25px rgba(230, 184, 175, 0.2);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .job-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .company {
+            font-size: 1rem;
+            color: var(--accent-color);
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        .date {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            background: rgba(230, 184, 175, 0.2);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .timeline-item ul {
+            list-style-type: none;
+        }
+
+        .timeline-item ul li {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .timeline-item ul li::before {
+            content: "✦";
+            color: var(--accent-cute);
+            position: absolute;
+            left: 0;
+            font-size: 0.9rem;
+            top: 0px;
+        }
+
+        /* --- EDUCATION & SKILLS --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .edu-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(141, 123, 104, 0.05);
+        }
+
+        .edu-card h3 {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            margin-bottom: 5px;
+        }
+
+        .edu-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .edu-card .accent-text {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 15px;
+        }
+
+        .skill-tag {
+            background: white;
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: center;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            box-shadow: 0 3px 10px rgba(141, 123, 104, 0.02);
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: var(--accent-cute);
+            border-color: var(--accent-cute);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* --- CONTACT & FOOTER --- */
+        .contact-info {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(141, 123, 104, 0.05);
+        }
+
+        .contact-info p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .contact-details {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .contact-item:hover {
+            color: var(--accent-cute);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(230, 184, 175, 0.2);
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            header { padding: 20px 5%; }
+            nav a { margin-left: 15px; font-size: 0.8rem; }
+            .hero h1 { font-size: 2.5rem; }
+            .grid-container { grid-template-columns: 1fr; }
+            section { padding: 80px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="logo">NAZ.</div>
+        <nav>
+            <a href="#profil">Profil</a>
+            <a href="#pengalaman">Pengalaman</a>
+            <a href="#organisasi">Organisasi</a>
+            <a href="#pendidikan">Pendidikan</a>
+            <a href="#kontak">Kontak</a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="profil">
+        <p class="hero-subtitle">Halo, saya</p>
+        <h1>Naila Ambar Zahara.</h1>
+        <p>Mahasiswi Manajemen dan Bisnis yang bertanggung jawab, disiplin, dan adaptif. Berpengalaman dalam bidang administrasi publik, industri F&B, operasional retail, hingga telemarketing perbankan. Terbiasa bekerja dengan target, berorientasi pada pelayanan pelanggan, serta siap membawa fleksibilitas tinggi dalam kerja tim maupun mandiri.</p>
+        <a href="#kontak" class="cta-btn">Mari Terhubung</a>
+    </section>
+
+    <!-- PENGALAMAN KERJA -->
+    <section id="pengalaman">
+        <h2 class="section-title">Pengalaman Kerja</h2>
+        <div class="timeline">
+            
+            <!-- Job 1: PKL -->
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <div class="job-title">Internship Student (PKL)</div>
+                        <div class="company">Dinas Kependudukan Dan Pencatatan Sipil</div>
+                    </div>
+                    <span class="date">Des - Mar 2023</span>
+                </div>
+                <ul>
+                    <li>Membantu administrasi dokumen kependudukan</li>
+                    <li>Melakukan pengarsipan data secara rapi dan terstruktur</li>
+                    <li>Memberikan pelayanan informasi yang ramah kepada masyarakat</li>
+                </ul>
+            </div>
+            
+            <!-- Job 2 -->
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <div class="job-title">Part Time Crew</div>
+                        <div class="company">Ponyo Bekasi</div>
+                    </div>
+                    <span class="date">2026 - Sekarang</span>
+                </div>
+                <ul>
+                    <li>Melayani pelanggan dengan ramah dan sopan</li>
+                    <li>Membantu proses operasional harian outlet</li>
+                    <li>Menerima dan menyiapkan pesanan pelanggan</li>
+                    <li>Menjaga kebersihan dan kerapian area kerja</li>
+                    <li>Bekerja sama dengan tim terutama saat jam sibuk</li>
+                </ul>
+            </div>
+
+            <!-- Job 3 -->
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <div class="job-title">Packaging Staff</div>
+                        <div class="company">Anak Mama Fashion (Shopee)</div>
+                    </div>
+                    <span class="date">Feb 2024 - Des 2024</span>
+                </div>
+                <ul>
+                    <li>Melakukan pengemasan produk fashion untuk pengiriman</li>
+                    <li>Membantu pengecekan barang sebelum dikemas</li>
+                    <li>Menjaga kerapian dan kebersihan area kerja</li>
+                </ul>
+            </div>
+
+            <!-- Job 4 -->
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <div class="job-title">Telemarketing (Kontrak Pendek)</div>
+                        <div class="company">Bank DBS</div>
+                    </div>
+                    <span class="date">Januari 2025</span>
+                </div>
+                <ul>
+                    <li>Menawarkan produk perbankan kepada calon nasabah</li>
+                    <li>Menyampaikan informasi produk secara jelas dan sopan</li>
+                    <li>Melatih kemampuan komunikasi dan ketahanan kerja</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PENGALAMAN ORGANISASI -->
+    <section id="organisasi" style="background: rgba(230, 184, 175, 0.05);">
+        <h2 class="section-title">Pengalaman Organisasi</h2>
+        <div class="timeline">
+            
+            <!-- Org 1 -->
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <div class="job-title">Secretary</div>
+                        <div class="company">BEM Fakultas</div>
+                    </div>
+                </div>
+                <ul>
+                    <li>Mengelola surat-menyurat, notulen rapat, dokumentasi, serta administrasi organisasi.</li>
+                </ul>
+            </div>
+
+            <!-- Org 2 -->
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>
+                        <div class="job-title">Secretary</div>
+                        <div class="company">OSIS</div>
+                    </div>
+                    <span class="date">2 Periode</span>
+                </div>
+                <ul>
+                    <li>Menjabat sebagai sekretaris selama dua periode, membantu penyusunan proposal, laporan kegiatan, dan administrasi organisasi.</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PENDIDIKAN & KEAHLIAN -->
+    <section id="pendidikan">
+        <div class="grid-container">
+            
+            <!-- Kolom Pendidikan -->
+            <div>
+                <h2 class="section-title">Pendidikan</h2>
+                
+                <div class="edu-card">
+                    <h3>Perguruan Tinggi</h3>
+                    <div class="accent-text">S1 Manajemen Bisnis (Semester 2)</div>
+                    <p>Mahasiswa aktif yang fokus mempelajari manajemen operasional dan strategi bisnis.</p>
+                </div>
+
+                <div class="edu-card">
+                    <h3>Sekolah Menengah Atas/Kejuruan</h3>
+                    <div class="accent-text">SMK Karya Bhakti 3 Kota Bekasi</div>
+                    <p>Lulusan tahun 2024.</p>
+                </div>
+            </div>
+
+            <!-- Kolom Keahlian / Kualitas Diri -->
+            <div>
+                <h2 class="section-title">Kualitas & Nilai</h2>
+                <p style="color: var(--text-muted); margin-bottom: 25px;">Kombinasi antara kompetensi profesional dan etos kerja kuat yang saya tawarkan untuk setiap proyek kerja:</p>
+                
+                <div class="skills-grid">
+                    <div class="skill-tag">Administrasi & Arsip</div>
+                    <div class="skill-tag">Pelayanan Publik</div>
+                    <div class="skill-tag">Customer Service</div>
+                    <div class="skill-tag">Manajemen Waktu</div>
+                    <div class="skill-tag">Penyusunan Proposal</div>
+                    <div class="skill-tag">Telemarketing</div>
+                    <div class="skill-tag">Adaptasi Cepat</div>
+                    <div class="skill-tag">Kerja Sama Tim</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="kontak" style="background: linear-gradient(180deg, transparent 0%, rgba(230, 184, 175, 0.1) 100%);">
+        <h2 class="section-title" style="display: block; text-align: center; margin-bottom: 40px;">Hubungi Saya</h2>
+        <div class="contact-info">
+            <p style="color: var(--text-muted);">Tertarik untuk bekerja sama? Saya selalu terbuka untuk kesempatan kerja <strong>Part-Time</strong> maupun <strong>Freelance</strong> dengan jadwal yang fleksibel.</p>
+            
+            <div class="contact-details">
+                <a href="mailto:nailaambarr@gmail.com" class="contact-item">✉ nailaambarr@gmail.com</a>
+                <a href="tel:0895342413609" class="contact-item">📞 0895342413609</a>
+                <span class="contact-item" style="cursor: default;">📍 Bekasi, Indonesia</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Naila Ambar Zahara. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html
